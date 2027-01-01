@@ -1,0 +1,8 @@
+- [ ] update appID to `com.pluralstar.desktop` see [package.json](https://github.com/ByHanyou/Plural-Star-Desktop/blob/main/package.json)
+- [ ] ensure next release has "BREAKING" notice
+- [ ] add destination path for Flatpak GHA upload action. see [workflow `.yml`](https://github.com/neuroweirdo/Plural-Star-Desktop-fork/blob/feature/flatpak/.github/workflows/io.byhanyou.pluralstardesktop.flatpak.yml)
+- [ ] create new README.md for feature/flatpak 
+  - [ ] unofficial status notice 
+  - [ ] new directories explanation
+  - [ ] local build instructions
+- [ ] create GHA to publish tagged release  
