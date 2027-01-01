@@ -37,7 +37,7 @@ modules:
       - rm -rf /app/plural-star/AppRun
             
       # Update the desktop file to use the correct icon and Exec line
-      - install -Dm644 /app/plural-star/plural-space-desktop.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 /app/plural-star/plural-star-desktop.desktop /app/share/applications/${FLATPAK_ID}.desktop
       - desktop-file-edit --set-icon ${FLATPAK_ID} --set-key Exec --set-value 'pluralstar %u' /app/share/applications/${FLATPAK_ID}.desktop
       
       # install zypak-wrapper shell script as binary 
@@ -46,7 +46,7 @@ modules:
      # install icons
       - |
         for size in 48 72 96 144 192 512; do
-          src="/app/plural-star/usr/share/icons/hicolor/${size}x${size}/apps/plural-space-desktop.png"
+          src="/app/plural-star/usr/share/icons/hicolor/${size}x${size}/apps/plural-star-desktop.png"
           dst="/app/share/icons/hicolor/${size}x${size}/apps/${FLATPAK_ID}.png"
           install -Dm644 "$src" "$dst"
         done
@@ -64,9 +64,9 @@ modules:
         sha256: e969c40313ba59dc6fb8292322b7d55e0a1fc9fd51f63eb1c06ecf3f6015049d
       - type: file
         path: io.byhanyou.pluralstardesktop.metainfo.xml
-        sha256: a1d04cd7957925878cac9767de3bb8e562b41f5f2aca124b901ad0f6a1d985d6
+        sha256: a1d04cd7957925878cac9767de3bb8e562b41f5f2aca124b901ad0f6a1d985d
       - type: script
         commands:
           - export TMPDIR="${XDG_RUNTIME_DIR}/app/${FLATPAK_ID}"
-          - exec zypak-wrapper /app/plural-star/plural-space-desktop "$@"
+          - exec zypak-wrapper /app/plural-star/plural-star-desktop "$@"
         dest-filename: io.byhanyou.pluralstardesktop.sh
