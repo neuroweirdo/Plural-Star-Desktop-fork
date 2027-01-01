@@ -64,7 +64,7 @@ modules:
         sha256: e969c40313ba59dc6fb8292322b7d55e0a1fc9fd51f63eb1c06ecf3f6015049d
       - type: file
         path: io.byhanyou.pluralstardesktop.metainfo.xml
-        sha256: a1d04cd7957925878cac9767de3bb8e562b41f5f2aca124b901ad0f6a1d985d
+        sha256: a1d04cd7957925878cac9767de3bb8e562b41f5f2aca124b901ad0f6a1d985d6
       - type: script
         commands:
           - export TMPDIR="${XDG_RUNTIME_DIR}/app/${FLATPAK_ID}"
