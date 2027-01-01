@@ -2,8 +2,8 @@
 <component type="desktop-application">
   <id>io.byhanyou.pluralstardesktop</id>
   <name>Plural Star Desktop</name>
-  <developer_name>The Hanyou System</developer_name>
-  <update_contact>The1Hanyou@gmail.com</update_contact>
+  <developer_name>sparklecatdev, byhanyou (emeritus)</developer_name>
+  <update_contact>https://discord.gg/pluralstar , https://sparklecat.dev</update_contact>
   <summary>Front tracking, system journal &amp; history for plural systems. Private. Offline-first. </summary>
   <metadata_license>FSFAP</metadata_license>
   <project_license>AGPL-3.0-only</project_license>
@@ -127,6 +127,13 @@
   </description>
   <launchable type="desktop-id">io.byhanyou.pluralstardesktop.desktop</launchable>
   <releases>
+    <release version="1.19.0" date="2026-12-10">
+    <release version="1.18.0" date="2026-10-14">
+    <release version="1.17.0" date="2026-09-28">
+    <release version="1.16.0" date="2026-09-21">
+    <release version="1.15.0" date="2026-09-13">
+    <release version="1.14.0" date="2026-08-31">
+    <release version="1.13.0" date="2026-08-28">
     <release version="1.12.0" date="2026-08-19">
       <description/>
     </release>
