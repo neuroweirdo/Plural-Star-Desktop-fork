@@ -20,7 +20,6 @@ jobs:
         manifest-path: flatpak/io.byhanyou.pluralstardesktop.yaml
         bundle: pluralstardesktop.flatpak
         build-bundle: true
-        branch: feature/flatpak
         arch: x86_64
         upload-artifact: true
         artifact-name: pluralstardesktop-${arch}.flatpak
