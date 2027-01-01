@@ -1,4 +1,6 @@
 ## Flatpak Builder
+> [!NOTE] 
+> these commands must be run in the same directory `where flatpak-builder` was run on the `.yaml` manifest
 
 ### Plural Star
 > \* = version/patch number; update as needed
