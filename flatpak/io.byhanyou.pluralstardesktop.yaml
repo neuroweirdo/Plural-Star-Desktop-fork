@@ -1,0 +1,72 @@
+---
+id: io.byhanyou.pluralstardesktop
+base: org.electronjs.Electron2.BaseApp
+base-version: '25.08'
+runtime: org.freedesktop.Platform
+runtime-version: "25.08"
+sdk: org.freedesktop.Sdk
+command: pluralstar
+finish-args:
+  - --share=network                # for web features like syncing and friends (optional)
+  - --socket=wayland               # primary display
+  - --socket=fallback-x11          # for X11 users (Wayland users can disable)
+  - --socket=pulseaudio            # audio output
+  - --share=ipc                    # for X11 users (Wayland users can disable)
+  - --device=dri                   # GPU acceleration
+  
+  # Filesystem access – users can tweak these with Flatseal or flatpak‑permissions
+  - --filesystem=xdg-download    # export backups to ~/Downloads
+  
+  # Notifications are built in through libnotify, provided by electron base app. For system‑tray integration:
+  - --talk-name=org.kde.StatusNotifierWatcher
+  
+  # Required to fix cursor scaling on Wayland (see electron issue #19810)
+  - --env=XCURSOR_PATH=/run/host/user-share/icons:/run/host/share/icons
+  - --env=ELECTRON_OZONE_PLATFORM_HINT=auto
+  
+modules:
+  - name: pluralstar
+    buildsystem: simple
+    build-commands:
+      # Extract files from the official AppImage from the GitHub release
+      - chmod +x ./pluralstar.AppImage
+      - ./pluralstar.AppImage --appimage-extract
+      
+      # copy squashfs-root to flatpak/bin to keep all electron binaries & dependencies together in the same directory and remove appimage launch executable
+      - cp -R squashfs-root/. /app/plural-star
+      - rm -rf /app/plural-star/AppRun
+            
+      # Update the desktop file to use the correct icon and Exec line
+      - install -Dm644 /app/plural-star/plural-space-desktop.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - desktop-file-edit --set-icon ${FLATPAK_ID} --set-key Exec --set-value 'pluralstar %u' /app/share/applications/${FLATPAK_ID}.desktop
+      
+      # install zypak-wrapper shell script as binary 
+      - install -Dm755 io.byhanyou.pluralstardesktop.sh /app/bin/pluralstar
+      
+     # install icons
+      - |
+        for size in 48 72 96 144 192 512; do
+          src="/app/plural-star/usr/share/icons/hicolor/${size}x${size}/apps/plural-space-desktop.png"
+          dst="/app/share/icons/hicolor/${size}x${size}/apps/${FLATPAK_ID}.png"
+          install -Dm644 "$src" "$dst"
+        done
+      
+      # install metadata
+      - install -Dm644 -t /app/share/metainfo/ io.byhanyou.pluralstardesktop.metainfo.xml
+      
+    cleanup:
+      - squashfs-root/
+
+    sources:
+      - type: file
+        dest-filename: pluralstar.AppImage
+        url: https://github.com/ByHanyou/Plural-Star-Desktop/releases/download/v1.12.0/Plural.Star-1.12.0.AppImage
+        sha256: aa679c60a1329da8658b14c7ee64fcb0b48a4e96a330a941d4e5920f0cdda55f
+      - type: file
+        path: io.byhanyou.pluralstardesktop.metainfo.xml
+        sha256: b65fbc96223d7886b3863aead44556ddcc96582e74ead74dc71dbc43d6ef821d
+      - type: script
+        commands:
+          - export TMPDIR="${XDG_RUNTIME_DIR}/app/${FLATPAK_ID}"
+          - exec zypak-wrapper /app/plural-star/plural-space-desktop "$@"
+        dest-filename: io.byhanyou.pluralstardesktop.sh
