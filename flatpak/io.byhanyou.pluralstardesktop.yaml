@@ -61,7 +61,7 @@ modules:
       - type: file
         dest-filename: pluralstar.AppImage
         url: https://github.com/ByHanyou/Plural-Star-Desktop/releases/download/v1.19.0/Plural.Star-1.19.0.AppImage
-        sha256: aa679c60a1329da8658b14c7ee64fcb0b48a4e96a330a941d4e5920f0cdda55f
+        sha256: e969c40313ba59dc6fb8292322b7d55e0a1fc9fd51f63eb1c06ecf3f6015049d
       - type: file
         path: io.byhanyou.pluralstardesktop.metainfo.xml
         sha256: 3da8b583971fdc9b31eb09bb8f554d35861f1c72f7f05b854bed18ce017dc974
