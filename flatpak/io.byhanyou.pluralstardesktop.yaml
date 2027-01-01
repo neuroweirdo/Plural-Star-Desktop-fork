@@ -60,11 +60,11 @@ modules:
     sources:
       - type: file
         dest-filename: pluralstar.AppImage
-        url: https://github.com/ByHanyou/Plural-Star-Desktop/releases/download/v1.12.0/Plural.Star-1.12.0.AppImage
+        url: https://github.com/ByHanyou/Plural-Star-Desktop/releases/download/v1.19.0/Plural.Star-1.19.0.AppImage
         sha256: aa679c60a1329da8658b14c7ee64fcb0b48a4e96a330a941d4e5920f0cdda55f
       - type: file
         path: io.byhanyou.pluralstardesktop.metainfo.xml
-        sha256: b65fbc96223d7886b3863aead44556ddcc96582e74ead74dc71dbc43d6ef821d
+        sha256: 3da8b583971fdc9b31eb09bb8f554d35861f1c72f7f05b854bed18ce017dc974
       - type: script
         commands:
           - export TMPDIR="${XDG_RUNTIME_DIR}/app/${FLATPAK_ID}"
