@@ -17,7 +17,7 @@ jobs:
     - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
       name: "Build"
       with:
-        manifest-path: /flatpak/io.byhanyou.pluralstardesktop.yaml
+        manifest-path: flatpak/io.byhanyou.pluralstardesktop.yaml
         bundle: pluralstardesktop.flatpak
         build-bundle: true
         branch: feature/flatpak
