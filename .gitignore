@@ -39,3 +39,4 @@ builder-debug.yml
 builder-effective-config.yaml
 
 *.tsbuildinfo
+/flatpak/io.byhanyou.pluralstardesktop.metainfo.xml.old
